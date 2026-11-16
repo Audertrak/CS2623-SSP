@@ -32,14 +32,19 @@ $randomNumber = random_int(1, 100);
 $rounded = round($inputNum);
 $ceiling = (int) ceil($inputNum);
 $now = new DateTimeImmutable('now', $timezone);
-$yearStart = new DateTimeImmutable($now->format('Y') . '-01-01', $timezone);
+// count calendar days, so the time of day does not change the result
+$today = new DateTimeImmutable($now->format('Y-m-d'), $timezone);
+$yearStart = new DateTimeImmutable($today->format('Y') . '-01-01', $timezone);
 $formattedDate = $now->format('l, F j, Y');
 $formattedTime = $now->format('g:i:s A T');
 $tomorrow = $now->modify('+1 day')->format('Y-m-d');
-$daysSinceYearStart = $yearStart->diff($now)->days;
-$christmas = new DateTimeImmutable($now->format('Y') . '-12-25', $timezone);
-$daysUntilChristmas = $now->diff($christmas)->days;
-$wordCount = $trimmed === '' ? 0 : count(explode(' ', $trimmed));
+$daysSinceYearStart = date_diff($yearStart, $today)->days;
+$christmas = new DateTimeImmutable($today->format('Y') . '-12-25', $timezone);
+if ($christmas < $today) {
+    $christmas = $christmas->modify('+1 year');
+}
+$daysUntilChristmas = date_diff($today, $christmas)->days;
+$wordCount = $trimmed === '' ? 0 : count(preg_split('/\s+/', $trimmed));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -81,10 +86,10 @@ $wordCount = $trimmed === '' ? 0 : count(explode(' ', $trimmed));
           <li>Original: <?= htmlspecialchars($inputText, ENT_QUOTES, 'UTF-8') ?></li>
           <li>Lowercase: <?= htmlspecialchars($lower, ENT_QUOTES, 'UTF-8') ?></li>
           <li>Uppercase: <?= htmlspecialchars($upper, ENT_QUOTES, 'UTF-8') ?></li>
-          <li>Trimmed length: <?= (int) $length ?> characters</li>
+          <li>Trimmed length: <?= htmlspecialchars((string) ($length), ENT_QUOTES, 'UTF-8') ?> characters</li>
           <li>Vowels replaced: <?= htmlspecialchars($vowelsReplaced, ENT_QUOTES, 'UTF-8') ?></li>
           <li>First 10 characters: <?= htmlspecialchars($firstTen, ENT_QUOTES, 'UTF-8') ?></li>
-          <li>Word count: <?= (int) $wordCount ?></li>
+          <li>Word count: <?= htmlspecialchars((string) ($wordCount), ENT_QUOTES, 'UTF-8') ?></li>
           <?php if ($searchFor !== ''): ?>
             <li>Contains search: <?= $contains ? 'Yes' : 'No' ?></li>
             <li>Starts with search: <?= $startsWith ? 'Yes' : 'No' ?></li>
@@ -96,9 +101,9 @@ $wordCount = $trimmed === '' ? 0 : count(explode(' ', $trimmed));
         <ul>
           <li>Formatted: <?= htmlspecialchars($currency, ENT_QUOTES, 'UTF-8') ?></li>
           <li>Padded: <?= htmlspecialchars($paddedAmount, ENT_QUOTES, 'UTF-8') ?></li>
-          <li>Rounded: <?= number_format($rounded, 0) ?></li>
-          <li>Ceiling: <?= (int) $ceiling ?></li>
-          <li>Random (1-100): <?= (int) $randomNumber ?></li>
+          <li>Rounded: <?= htmlspecialchars((string) (number_format($rounded, 0)), ENT_QUOTES, 'UTF-8') ?></li>
+          <li>Ceiling: <?= htmlspecialchars((string) ($ceiling), ENT_QUOTES, 'UTF-8') ?></li>
+          <li>Random (1-100): <?= htmlspecialchars((string) ($randomNumber), ENT_QUOTES, 'UTF-8') ?></li>
         </ul>
       <?php endif; ?>
 
@@ -107,8 +112,8 @@ $wordCount = $trimmed === '' ? 0 : count(explode(' ', $trimmed));
         <li>Today: <?= htmlspecialchars($formattedDate, ENT_QUOTES, 'UTF-8') ?></li>
         <li>Time: <?= htmlspecialchars($formattedTime, ENT_QUOTES, 'UTF-8') ?></li>
         <li>Tomorrow: <?= htmlspecialchars($tomorrow, ENT_QUOTES, 'UTF-8') ?></li>
-        <li>Days since January 1: <?= (int) $daysSinceYearStart ?></li>
-        <li>Days until Christmas: <?= (int) $daysUntilChristmas ?></li>
+        <li>Days since January 1: <?= htmlspecialchars((string) ($daysSinceYearStart), ENT_QUOTES, 'UTF-8') ?></li>
+        <li>Days until Christmas: <?= htmlspecialchars((string) ($daysUntilChristmas), ENT_QUOTES, 'UTF-8') ?></li>
       </ul>
     </main>
 
