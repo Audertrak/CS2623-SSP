@@ -62,6 +62,9 @@ $repeatWord = filter_input(INPUT_POST, 'repeat_word', FILTER_UNSAFE_RAW);
 $repeatCount = filter_input(INPUT_POST, 'repeat_count', FILTER_VALIDATE_INT);
 $start = $start === false || $start === null ? 1 : $start;
 $end = $end === false || $end === null ? 20 : $end;
+// keep the loop range inside the form limits, so a large value cannot run long
+$start = max(1, min(100, $start));
+$end = max(1, min(100, $end));
 $score = $score === false || $score === null ? -1 : $score;
 $repeatWord = is_string($repeatWord) ? trim($repeatWord) : '';
 $repeatCount = $repeatCount === false || $repeatCount === null ? 0 : $repeatCount;
