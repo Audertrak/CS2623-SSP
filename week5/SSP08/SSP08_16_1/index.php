@@ -2,11 +2,62 @@
 declare(strict_types=1);
 /*
  * Exercise 16-1 File Input - CS2623
- * Build this page from the assignment instructions.
+ * Reads and writes a protected local log file.
  */
 
-// Escape every value that comes from a request or a file.
-// echo htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+$dataDir = __DIR__ . '/data/';
+$logFile = $dataDir . 'log.txt';
+$message = '';
+$fileContent = '';
+
+if (!is_dir($dataDir) && !mkdir($dataDir, 0755, true)) {
+    throw new RuntimeException('The data directory could not be created.');
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = filter_input(INPUT_POST, 'action', FILTER_UNSAFE_RAW);
+    $entry = filter_input(INPUT_POST, 'entry', FILTER_UNSAFE_RAW);
+    $entry = is_string($entry) ? trim($entry) : '';
+
+    if ($action === 'clear') {
+        file_put_contents($logFile, '');
+        chmod($logFile, 0644);
+        $message = 'Log cleared.';
+    } elseif ($entry === '') {
+        $message = 'Entry cannot be empty.';
+    } else {
+        $timestamp = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m-d H:i:s');
+        file_put_contents($logFile, $timestamp . ' - ' . $entry . PHP_EOL, FILE_APPEND | LOCK_EX);
+        chmod($logFile, 0644);
+        $message = 'Entry saved.';
+    }
+}
+
+if (isset($_GET['download'])) {
+    if (!file_exists($logFile)) {
+        http_response_code(404);
+        exit('Log file not found.');
+    }
+
+    header('Content-Type: text/plain; charset=UTF-8');
+    header('Content-Disposition: attachment; filename="log.txt"');
+    readfile($logFile);
+    exit;
+}
+
+if (file_exists($logFile)) {
+    $fileContent = file_get_contents($logFile);
+    if ($fileContent === false) {
+        $fileContent = '';
+        $message = 'The log file could not be read.';
+    }
+}
+
+$files = array_filter(
+    scandir($dataDir),
+    fn(string $file): bool => is_file($dataDir . $file)
+);
+$fileSize = file_exists($logFile) ? filesize($logFile) : 0;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -25,7 +76,37 @@ declare(strict_types=1);
     </header>
 
     <main>
-    <h1>CS2623 Server-Side Programming</h1>
+      <h1>File Log Demo</h1>
+      <?php if ($message !== ''): ?>
+        <p><?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?></p>
+      <?php endif; ?>
+
+      <form method="post">
+        <label>
+          New log entry:
+          <input type="text" name="entry" maxlength="200">
+        </label>
+        <button type="submit" name="action" value="save">Save Entry</button>
+        <button type="submit" name="action" value="clear">Clear Log</button>
+      </form>
+
+      <p><a href="?download=1">Download Log</a></p>
+
+      <h2>Log Contents</h2>
+      <?php if ($fileContent !== ''): ?>
+        <pre><?= htmlspecialchars($fileContent, ENT_QUOTES, 'UTF-8') ?></pre>
+      <?php else: ?>
+        <p>No entries yet.</p>
+      <?php endif; ?>
+
+      <p>File size: <?= number_format((int) $fileSize) ?> bytes</p>
+
+      <h2>Files in /data/</h2>
+      <ul>
+        <?php foreach ($files as $file): ?>
+          <li><?= htmlspecialchars(basename($file), ENT_QUOTES, 'UTF-8') ?></li>
+        <?php endforeach; ?>
+      </ul>
     </main>
 
     <footer>
