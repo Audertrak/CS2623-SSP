@@ -89,15 +89,15 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
       <form method="post">
         <label>
           Start:
-          <input type="number" name="start" min="1" max="100" value="<?= (int) $start ?>">
+          <input type="number" name="start" min="1" max="100" value="<?= htmlspecialchars((string) ($start), ENT_QUOTES, 'UTF-8') ?>">
         </label>
         <label>
           End:
-          <input type="number" name="end" min="1" max="100" value="<?= (int) $end ?>">
+          <input type="number" name="end" min="1" max="100" value="<?= htmlspecialchars((string) ($end), ENT_QUOTES, 'UTF-8') ?>">
         </label>
         <label>
           Score:
-          <input type="number" name="score" min="0" max="100" value="<?= $score >= 0 ? (int) $score : '' ?>">
+          <input type="number" name="score" min="0" max="100" value="<?= $score >= 0 ? htmlspecialchars((string) ($score), ENT_QUOTES, 'UTF-8') : '' ?>">
         </label>
         <label>
           Repeat word:
@@ -105,7 +105,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
         </label>
         <label>
           Repeat count:
-          <input type="number" name="repeat_count" min="0" max="20" value="<?= (int) $repeatCount ?>">
+          <input type="number" name="repeat_count" min="0" max="20" value="<?= htmlspecialchars((string) ($repeatCount), ENT_QUOTES, 'UTF-8') ?>">
         </label>
         <button type="submit">Run</button>
       </form>
@@ -113,7 +113,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
       <?php if ($rangeError): ?>
         <p>Start must not be greater than end.</p>
       <?php elseif ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-        <h2>FizzBuzz (for loop, <?= (int) $start ?>-<?= (int) $end ?>)</h2>
+        <h2>FizzBuzz (for loop, <?= htmlspecialchars((string) ($start), ENT_QUOTES, 'UTF-8') ?>-<?= htmlspecialchars((string) ($end), ENT_QUOTES, 'UTF-8') ?>)</h2>
         <ul>
           <?php for ($number = $start; $number <= $end; $number++): ?>
             <li><?= htmlspecialchars(fn_fizzbuzz($number), ENT_QUOTES, 'UTF-8') ?></li>
@@ -130,7 +130,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
 
         <h2>Grade Lookup (switch)</h2>
         <?php if ($score >= 0): ?>
-          <p>Score <?= (int) $score ?>: <?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-8') ?></p>
+          <p>Score <?= htmlspecialchars((string) ($score), ENT_QUOTES, 'UTF-8') ?>: <?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
 
         <h2>Multiplication Table (do-while)</h2>
@@ -138,7 +138,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
           <?php $row = 1; do { ?>
             <tr>
               <?php $column = 1; do { ?>
-                <td><?= $row * $column ?></td>
+                <td><?= htmlspecialchars((string) ($row * $column), ENT_QUOTES, 'UTF-8') ?></td>
                 <?php $column++; } while ($column <= 5); ?>
             </tr>
             <?php $row++; } while ($row <= 5); ?>
@@ -147,7 +147,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
         <h2>Count Down (do-while)</h2>
         <ul>
           <?php $count = $end; do { ?>
-            <li><?= (int) $count ?></li>
+            <li><?= htmlspecialchars((string) ($count), ENT_QUOTES, 'UTF-8') ?></li>
             <?php $count--; } while ($count >= $start); ?>
         </ul>
 
