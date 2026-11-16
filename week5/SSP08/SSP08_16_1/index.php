@@ -2,7 +2,7 @@
 declare(strict_types=1);
 /*
  * Exercise 16-1 File Input - CS2623
- * Reads and writes a protected local log file.
+ * Reads and writes a local log file in the data folder.
  */
 
 $dataDir = __DIR__ . '/data/';
@@ -18,6 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = filter_input(INPUT_POST, 'action', FILTER_UNSAFE_RAW);
     $entry = filter_input(INPUT_POST, 'entry', FILTER_UNSAFE_RAW);
     $entry = is_string($entry) ? trim($entry) : '';
+    // a log line must stay on one line, so newlines become spaces
+    $entry = str_replace(["\r", "\n"], ' ', $entry);
 
     if ($action === 'clear') {
         file_put_contents($logFile, '');
@@ -25,6 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = 'Log cleared.';
     } elseif ($entry === '') {
         $message = 'Entry cannot be empty.';
+    } elseif (strlen($entry) > 200) {
+        // the form limit is only a browser hint, so check the length here too
+        $message = 'Entry must be 200 characters or fewer.';
     } else {
         $timestamp = (new DateTime('now', new DateTimeZone('America/Chicago')))->format('Y-m-d H:i:s');
         file_put_contents($logFile, $timestamp . ' - ' . $entry . PHP_EOL, FILE_APPEND | LOCK_EX);
@@ -33,7 +38,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-if (isset($_GET['download'])) {
+$download = $_GET['download'] ?? null;
+if ($download !== null) {
     if (!file_exists($logFile)) {
         http_response_code(404);
         exit('Log file not found.');
@@ -99,7 +105,7 @@ $fileSize = file_exists($logFile) ? filesize($logFile) : 0;
         <p>No entries yet.</p>
       <?php endif; ?>
 
-      <p>File size: <?= number_format((int) $fileSize) ?> bytes</p>
+      <p>File size: <?= htmlspecialchars((string) (number_format((int) $fileSize)), ENT_QUOTES, 'UTF-8') ?> bytes</p>
 
       <h2>Files in /data/</h2>
       <ul>
