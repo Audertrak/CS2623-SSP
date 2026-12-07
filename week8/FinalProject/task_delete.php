@@ -5,7 +5,7 @@ require_once __DIR__ . '/auth_check.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/TaskRepository.php';
 
-$request_method = filter_input(INPUT_SERVER, 'REQUEST_METHOD');
+$request_method = $_SERVER['REQUEST_METHOD'] ?? '';
 $is_post = $request_method === 'POST';
 $task_id = $is_post
     ? filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT)
