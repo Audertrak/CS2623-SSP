@@ -34,7 +34,7 @@ $values = [
     'status' => 'pending',
     'due_date' => '',
 ];
-$request_method = filter_input(INPUT_SERVER, 'REQUEST_METHOD');
+$request_method = $_SERVER['REQUEST_METHOD'] ?? '';
 
 if ($request_method === 'POST' && !$category_load_failed) {
     $form = read_task_form($category_ids, $timezone);
