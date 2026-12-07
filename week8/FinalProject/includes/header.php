@@ -26,17 +26,24 @@ $logged_in = isset($_SESSION['user_id']);
 </head>
 <body>
   <header>
-    <h1>Personal Task and Project Tracker</h1>
-    <nav>
+    <div class="site-branding">
+      <img class="site-logo" src="assets/images/logo.svg" alt="" width="90" height="90">
+      <div class="site-title-group">
+        <h1>Personal Task and Project Tracker</h1>
+      </div>
+    </div>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
 <?php if ($logged_in) { ?>
-      <a href="dashboard.php">Dashboard</a>
-      <a href="task_add.php">New task</a>
-      <span>Signed in as <?php echo htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8'); ?></span>
-      <a href="logout.php">Log out</a>
+        <li><a href="dashboard.php">Dashboard</a></li>
+        <li><a href="task_add.php">New task</a></li>
+        <li class="nav-user"><span>Signed in as <?php echo htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8'); ?></span></li>
+        <li><a href="logout.php">Log out</a></li>
 <?php } else { ?>
-      <a href="login.php">Log in</a>
-      <a href="register.php">Register</a>
+        <li><a href="login.php">Log in</a></li>
+        <li><a href="register.php">Register</a></li>
 <?php } ?>
+      </ul>
     </nav>
   </header>
   <main>
