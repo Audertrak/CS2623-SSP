@@ -194,31 +194,31 @@ User enhancement: I added this security note after reviewing page 6. This correc
 
 ### ✅ Accepted
 
-- **SSP10 hub:** The GitHub index, like the reference, stays PHP-free and links to both exercise pages; kept the shared hub behavior.
-- **Ex 19-01:** Both versions use `filter_var()` for email and URL and defer the success table until all five validations pass; the GitHub implementation keeps that behavior.
-- **Ex 19-01:** Both pages use `filter_input()` instead of direct `$_POST` access, run server-side length guards before the username, phone, and ZIP patterns, and show field-specific errors.
-- **Ex 20-01:** Both versions define `DatabaseException` as an extension of `RuntimeException`, enable PDO exception mode, and use a prepared query to retrieve active users.
-- **Ex 20-01:** Both versions release resources in `finally` blocks, log database or file failures, and keep raw exception details off the page.
-- **Ex 20-01:** Both versions use nullsafe calls for optional PDO operations and explicitly format page time in `America/Chicago`.
-- **Ex 20-01:** Accepted the PHP 8 union catch for `PDOException` and `RuntimeException`; it handles both expected database and wrapper errors in one branch.
+- SSP10 hub: I accepted the PHP-free index because it links to both exercise pages, as the reference does.
+- Ex 19-01: I accepted `filter_var()` for email and URL validation. The reference and my page use the built-in filters and wait for all five fields to pass before showing the success table.
+- Ex 19-01: I accepted `filter_input()` instead of reading `$_POST` directly. I check the username, phone, and ZIP lengths before matching and show field-specific errors.
+- Ex 20-01: I accepted `DatabaseException` extending `RuntimeException`, PDO exception mode, and a prepared query for active users.
+- Ex 20-01: I accepted `finally` for cleanup and `error_log()` for database and file failures. I keep raw exception details off the page.
+- Ex 20-01: I accepted nullsafe calls for optional PDO operations and the explicit `America/Chicago` timezone for page time.
+- Ex 20-01: I accepted the PHP 8 union catch for `PDOException` and `RuntimeException`. It lets me handle both exception types in one block.
 
 ### ❌ Rejected
 
-- **Ex 19-01:** Rejected `FILTER_SANITIZE_SPECIAL_CHARS` for username, phone, and ZIP because the reference's test showed double-encoded sticky values. Switched to `FILTER_UNSAFE_RAW` and kept `htmlspecialchars()` at output.
-- **Ex 19-01:** Rejected the narrower GitHub phone regex because it excluded dot and space separators accepted by the reference. Replaced it with the separator-flexible pattern and tested those formats.
-- **Ex 20-01:** Rejected the GitHub copy's `SSP10_DB_DSN` contract because it did not match the verified `CS2623_DB_*` runtime settings; replaced it without storing credentials in the repository.
-- **Ex 19-01:** Rejected `ereg()` and `eregi()` for PHP 8 validation because PHP removed them in version 7; used `preg_match()` instead.
-- **Ex 19-01:** Rejected using submitted text as the `preg_match()` pattern. The regex remains a literal so input cannot change the validation rule or cause expensive pattern evaluation.
-- **Ex 19-01:** Rejected the notes-template's `strlen() > 200` example as a general limit because the printed code sets a 20-character username maximum; kept the per-field limits.
-- **Ex 20-01:** Rejected catching `Exception` and calling `die()` with the raw message, or echoing the exception object; that exposes internals and bypasses the user-safe page response.
+- Ex 19-01: I rejected `FILTER_SANITIZE_SPECIAL_CHARS` for username, phone, and ZIP because it double-encoded sticky values. I switched to `FILTER_UNSAFE_RAW` and kept `htmlspecialchars()` at output.
+- Ex 19-01: I rejected the narrower phone regex because it excluded the period and space separators accepted by the reference. I used the separator-flexible pattern and tested those formats.
+- Ex 20-01: I rejected `SSP10_DB_DSN` because it did not match the verified `CS2623_DB_*` settings. I replaced it without putting credentials in the repository.
+- Ex 19-01: I rejected `ereg()` and `eregi()` for PHP 8 validation because PHP removed them in version 7. I used `preg_match()` instead.
+- Ex 19-01: I rejected using submitted text as the `preg_match()` pattern. I kept the regex literal so input cannot change the validation rule or cause expensive pattern evaluation.
+- Ex 19-01: I rejected the notes template's `strlen() > 200` example as a general limit because the printed code sets a 20-character username maximum. I kept the per-field limits.
+- Ex 20-01: I rejected catching `Exception` and calling `die()` with its raw message, or echoing the exception object. That exposes internals, so I used `error_log()` and a generic page message.
 
 ### ✏️ Improved
 
-- **Ex 19-01:** Improved sticky-value display by using raw filtered input followed by one `htmlspecialchars()` output escape, and expanded phone matching to the reference's hyphen, period, and space formats; Apache tests passed.
-- **Ex 20-01:** Improved database handling by using the verified `CS2623_DB_*` settings, disabling emulated prepares, and counting only active users; Apache confirmed the displayed count matches the three active rows.
-- **Ex 19-01:** Improved pattern checks with length guards before `preg_match()`, a bounded `{3,20}` username pattern, and anchors plus the `D` modifier so phone and ZIP values must match in full.
-- **Ex 20-01:** Improved exception handling by replacing `die()` or echo of exception details with `error_log()` diagnostics and a generic page message.
-- **Ex 20-01:** Improved the optional count query with `?->`, so a missing PDO connection skips the method call instead of invoking it on null.
+- Ex 19-01: I improved sticky-value handling by using raw filtered input followed by one `htmlspecialchars()` output escape. I also expanded the phone pattern to accept hyphens, periods, and spaces; Apache tests passed.
+- Ex 20-01: I improved database handling by using the verified `CS2623_DB_*` settings, disabling emulated prepares, and counting only active users. Apache confirmed the count matched the three active rows.
+- Ex 19-01: I improved pattern checks by running length guards before `preg_match()`, bounding the username to `{3,20}`, and anchoring phone and ZIP patterns with the `D` modifier so each value must match in full.
+- Ex 20-01: I improved exception handling by replacing `die()` or echo of exception details with `error_log()` diagnostics and a generic page message.
+- Ex 20-01: I improved the optional count query with `$pdo?->query()`. It skips the call when the PDO connection is null.
 
 ## Week 8
 
