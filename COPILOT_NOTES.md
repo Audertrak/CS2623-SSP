@@ -200,17 +200,25 @@ User enhancement: I added this security note after reviewing page 6. This correc
 - **Ex 20-01:** Both versions define `DatabaseException` as an extension of `RuntimeException`, enable PDO exception mode, and use a prepared query to retrieve active users.
 - **Ex 20-01:** Both versions release resources in `finally` blocks, log database or file failures, and keep raw exception details off the page.
 - **Ex 20-01:** Both versions use nullsafe calls for optional PDO operations and explicitly format page time in `America/Chicago`.
+- **Ex 20-01:** Accepted the PHP 8 union catch for `PDOException` and `RuntimeException`; it handles both expected database and wrapper errors in one branch.
 
 ### ❌ Rejected
 
 - **Ex 19-01:** Rejected `FILTER_SANITIZE_SPECIAL_CHARS` for username, phone, and ZIP because the reference's test showed double-encoded sticky values. Switched to `FILTER_UNSAFE_RAW` and kept `htmlspecialchars()` at output.
 - **Ex 19-01:** Rejected the narrower GitHub phone regex because it excluded dot and space separators accepted by the reference. Replaced it with the separator-flexible pattern and tested those formats.
 - **Ex 20-01:** Rejected the GitHub copy's `SSP10_DB_DSN` contract because it did not match the verified `CS2623_DB_*` runtime settings; replaced it without storing credentials in the repository.
+- **Ex 19-01:** Rejected `ereg()` and `eregi()` for PHP 8 validation because PHP removed them in version 7; used `preg_match()` instead.
+- **Ex 19-01:** Rejected using submitted text as the `preg_match()` pattern. The regex remains a literal so input cannot change the validation rule or cause expensive pattern evaluation.
+- **Ex 19-01:** Rejected the notes-template's `strlen() > 200` example as a general limit because the printed code sets a 20-character username maximum; kept the per-field limits.
+- **Ex 20-01:** Rejected catching `Exception` and calling `die()` with the raw message, or echoing the exception object; that exposes internals and bypasses the user-safe page response.
 
 ### ✏️ Improved
 
 - **Ex 19-01:** Improved sticky-value display by using raw filtered input followed by one `htmlspecialchars()` output escape, and expanded phone matching to the reference's hyphen, period, and space formats; Apache tests passed.
 - **Ex 20-01:** Improved database handling by using the verified `CS2623_DB_*` settings, disabling emulated prepares, and counting only active users; Apache confirmed the displayed count matches the three active rows.
+- **Ex 19-01:** Improved pattern checks with length guards before `preg_match()`, a bounded `{3,20}` username pattern, and anchors plus the `D` modifier so phone and ZIP values must match in full.
+- **Ex 20-01:** Improved exception handling by replacing `die()` or echo of exception details with `error_log()` diagnostics and a generic page message.
+- **Ex 20-01:** Improved the optional count query with `?->`, so a missing PDO connection skips the method call instead of invoking it on null.
 
 ## Week 8
 
