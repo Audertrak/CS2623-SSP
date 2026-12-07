@@ -16,6 +16,10 @@ $db_dsn = getenv('SSP10_DB_DSN');
 $db_user = getenv('SSP10_DB_USER');
 $db_password = getenv('SSP10_DB_PASSWORD');
 $pdo = null;
+$statement = null;
+$result = null;
+$record_count = 0;
+$rows = [];
 $database_error = '';
 
 try {
@@ -30,16 +34,26 @@ try {
             is_string($db_password) ? $db_password : ''
         );
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     } catch (PDOException $exception) {
         throw new DatabaseException('Database unavailable.', 503, $exception);
     }
-} catch (RuntimeException $exception) {
-    error_log('Database connection failed: ' . $exception->getMessage());
+
+    $statement = $pdo->prepare('SELECT id, name FROM users WHERE active = :active');
+    $statement->execute(['active' => 1]);
+    $rows = $statement->fetchAll();
+    $result = $pdo?->query('SELECT COUNT(*) FROM users');
+    $record_count = $result?->fetchColumn() ?? 0;
+} catch (PDOException | RuntimeException $exception) {
+    error_log('Database operation failed: ' . $exception->getMessage());
     $previous = $exception->getPrevious();
     if ($previous !== null) {
         error_log('Database cause: ' . $previous->getMessage());
     }
     $database_error = 'A database error occurred. Please try again.';
+    $rows = [];
+} finally {
+    $statement = null;
 }
 ?>
 <!DOCTYPE html>
@@ -64,7 +78,11 @@ try {
 if ($database_error !== '') {
     echo '<p>' . htmlspecialchars($database_error, ENT_QUOTES, 'UTF-8') . '</p>';
 } else {
-    echo '<p>Database connection succeeded.</p>';
+    echo '<p>Active user count: ' . htmlspecialchars((string) $record_count, ENT_QUOTES, 'UTF-8') . '</p>';
+    foreach ($rows as $row) {
+        echo '<p>' . htmlspecialchars((string) $row['id'], ENT_QUOTES, 'UTF-8') . ': ';
+        echo htmlspecialchars((string) $row['name'], ENT_QUOTES, 'UTF-8') . '</p>';
+    }
 }
 ?>
     </main>
