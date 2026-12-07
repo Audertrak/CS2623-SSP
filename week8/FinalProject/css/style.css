@@ -1,0 +1,124 @@
+/*
+  ============================================================
+  CS2623 Final Project - style.css
+  Author: Cunkle, Timothy
+  ============================================================
+  COLORS
+  Background: #F5F5F5 (light gray)
+  Heading:    #1B2A6B (navy)
+  Link:       #006B7D (teal)
+  Error:      #B00020 (dark red)
+  Overdue:    #FDE8E8 (pale red)
+  High:       #B00020 (dark red)
+  Medium:     #8A6100 (dark amber)
+  Low:        #2E6B2E (dark green)
+  Text:       #222222 (near-black)
+  ============================================================
+  TYPOGRAPHY
+  Body:    1em Calibri, Tahoma, Verdana, Arial
+  Headers: 1.6em Calibri, Tahoma, Verdana, Arial
+  ============================================================
+*/
+
+body {
+  background-color: #f5f5f5;
+  color: #222222;
+  font-family: Calibri, Tahoma, Verdana, Arial;
+  font-size: 1em;
+  margin: 2em auto;
+  max-width: 52em;
+  padding: 0 1em;
+}
+
+h1 {
+  color: #1b2a6b;
+  font-size: 1.6em;
+}
+
+h2 {
+  color: #1b2a6b;
+  font-size: 1.3em;
+}
+
+nav {
+  margin-bottom: 1em;
+}
+
+nav a {
+  color: #006b7d;
+  margin-right: 1em;
+}
+
+nav a:visited {
+  color: #006b7d;
+}
+
+nav span {
+  margin-right: 1em;
+}
+
+.error {
+  color: #b00020;
+}
+
+form p {
+  margin: 0.6em 0;
+}
+
+label {
+  display: inline-block;
+  margin-right: 0.4em;
+  min-width: 6em;
+}
+
+input,
+select,
+textarea {
+  margin-right: 0.6em;
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 1em;
+  width: 100%;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+}
+
+th {
+  border: 1px solid #222222;
+  padding: 0.4em;
+  text-align: left;
+}
+
+td {
+  border: 1px solid #222222;
+  padding: 0.4em;
+}
+
+tr.overdue td {
+  background-color: #fde8e8;
+}
+
+td.priority-high {
+  color: #b00020;
+  font-weight: bold;
+}
+
+td.priority-medium {
+  color: #8a6100;
+}
+
+td.priority-low {
+  color: #2e6b2e;
+}
+
+footer {
+  border-top: 1px solid #222222;
+  font-size: 0.9em;
+  margin-top: 2em;
+  padding-top: 0.5em;
+}
