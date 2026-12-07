@@ -1,3 +1,47 @@
+/*
+============================================================
+CS2623 Final Project - style.css
+Author: Cunkle, Timothy
+============================================================
+COLORS
+Background: #FFF9F1 (warm cream)
+Header: #405F84 (muted blue)
+Text: #4D473D (dark warm gray)
+Nav buttons: #405F84 (muted blue)
+Footer: #D4CDC1 (warm gray)
+Links: #405F84 (muted blue)
+Visited: #604A70 (muted purple)
+Active: #8F3F51 (dark rose)
+Surface: #F7EFE3 (warm sand)
+Error: #B00020 (dark red)
+Overdue: #FDE8E8 (pale red)
+High: #B00020 (dark red)
+Medium: #8A6100 (dark amber)
+Low: #2E6B2E (dark green)
+============================================================
+TYPOGRAPHY
+Body: 1rem Inter, "Segoe UI", Arial, sans-serif
+Headers: 2rem "Playfair Display", Georgia, serif
+Nav: 0.9rem Inter, "Segoe UI", Arial, sans-serif
+============================================================
+*/
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("../assets/fonts/Playfair_Display/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");
+}
+
 :root {
   --cream: #fff9f1;
   --sand: #f7efe3;
@@ -42,7 +86,7 @@ h1 {
   font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(1.5rem, 3vw, 2rem);
   line-height: 1.2;
-  margin: 0 0 0.75rem;
+  margin: 0;
 }
 
 h2 {
@@ -64,29 +108,73 @@ a:hover {
   color: var(--rose);
 }
 
+a:active {
+  color: var(--rose);
+}
+
 nav {
-  align-items: center;
   background-color: var(--stone);
   border: 1px solid var(--border);
   border-radius: 5px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1rem;
   margin-top: 1rem;
-  padding: 0.4rem 0.65rem;
+  padding: 0.2rem;
 }
 
-nav a {
+.site-branding {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.site-logo {
+  border: 5px double var(--border);
+  border-radius: 4px;
+  display: block;
+  height: auto;
+  width: 90px;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-list li + li {
+  border-left: 3px double var(--border);
+}
+
+.nav-list a,
+nav span {
+  display: block;
+  padding: 0.5rem 0.85rem;
+}
+
+.nav-list a {
+  font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
 }
 
-nav a:focus-visible {
+.nav-list a:hover,
+.nav-list a:focus-visible {
   text-decoration: underline;
 }
 
 nav span {
   color: var(--muted);
+}
+
+.nav-user {
   margin-left: auto;
 }
 
@@ -106,6 +194,12 @@ main h2:first-child {
   background-color: #fff0f1;
   border-left: 4px solid var(--error);
   color: #8a0019;
+  padding: 0.6rem 0.8rem;
+}
+
+.notice {
+  background-color: var(--sand);
+  border-left: 4px solid var(--blue);
   padding: 0.6rem 0.8rem;
 }
 
@@ -235,6 +329,10 @@ footer {
   }
 
   nav span {
+    margin-left: 0;
+  }
+
+  .nav-user {
     margin-left: 0;
   }
 
