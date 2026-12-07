@@ -126,7 +126,7 @@ final class TaskRepository
                 'task_id' => $task_id,
                 'user_id' => $user_id,
             ]);
-            return $statement->rowCount();
+            return $statement?->rowCount() ?? 0;
         } finally {
             $statement = null;
         }
