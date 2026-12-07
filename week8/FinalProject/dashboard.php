@@ -88,6 +88,7 @@ require __DIR__ . '/includes/header.php';
       <thead>
         <tr>
           <th scope="col">Title</th>
+          <th scope="col">Task reference</th>
           <th scope="col">Category</th>
           <th scope="col">Priority</th>
           <th scope="col">Status</th>
@@ -98,7 +99,7 @@ require __DIR__ . '/includes/header.php';
       <tbody>
 <?php if ($tasks === []) { ?>
         <tr>
-          <td colspan="6">No tasks match this view.</td>
+          <td colspan="7">No tasks match this view.</td>
         </tr>
 <?php } ?>
 <?php foreach ($tasks as $task) {
@@ -113,8 +114,8 @@ require __DIR__ . '/includes/header.php';
         $date_errors = DateTimeImmutable::getLastErrors();
         if (
             $due_date === false
-            || ($date_errors !== false
-                && ($date_errors['warning_count'] > 0 || $date_errors['error_count'] > 0))
+            || $date_errors !== false
+                && ($date_errors['warning_count'] > 0 || $date_errors['error_count'] > 0)
         ) {
             $due_text = 'Invalid date';
         } else {
@@ -144,9 +145,11 @@ require __DIR__ . '/includes/header.php';
     };
     $category_label = (string) ($task['category_name'] ?? 'None');
     $task_id = htmlspecialchars((string) $task['id'], ENT_QUOTES, 'UTF-8');
+    $task_reference = 'T-' . str_pad((string) $task['id'], 4, '0', STR_PAD_LEFT);
 ?>
         <tr<?php echo $overdue ? ' class="overdue"' : ''; ?>>
           <td><?php echo htmlspecialchars(string: (string) $task['title'], flags: ENT_QUOTES, encoding: 'UTF-8'); ?></td>
+          <td><?php echo htmlspecialchars($task_reference, ENT_QUOTES, 'UTF-8'); ?></td>
           <td><?php echo htmlspecialchars($category_label, ENT_QUOTES, 'UTF-8'); ?></td>
           <td class="<?php echo htmlspecialchars($priority_class, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars(strtoupper((string) $task['priority']), ENT_QUOTES, 'UTF-8'); ?></td>
           <td><?php echo htmlspecialchars($status_label, ENT_QUOTES, 'UTF-8'); ?></td>
