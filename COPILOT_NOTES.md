@@ -166,15 +166,27 @@ User enhancement: I added this security note after reviewing page 6. This correc
 
 ### ✅ Accepted
 
-- Some text
+- Ex 03-1: I accepted integer type hints for the function parameters. They match `strict_types=1` and the PHP 8 assignment target.
+- Ex 17-1: I accepted `str_contains()` for searching because PHP 8.0 supports it and PHP 8 is the course target.
+- Ex 17-1: I accepted `number_format()` for currency because it displays the required two decimal places.
 
 ### ❌ Rejected
 
-- Some text
+- Ex 03-1: I rejected `match()` for `fn_dayOfWeek()` because the exercise requires an `if/elseif` chain.
+- Ex 03-1: I rejected `match()` for `fn_gradeLabel()` because the exercise requires a `switch`.
+- Ex 16-1: I rejected putting submitted text in a file path. I kept the path fixed under the exercise folder and used `basename()` when displaying filenames.
 
 ### ✏️ Improved
 
-- Some text
+- Ex 03-1: I corrected the loop boundary to `$number <= $end`, so the last requested value is included without adding an extra iteration.
+- Ex 03-1: I changed the functions to return values instead of echoing inside them. The view layer prints the results with `htmlspecialchars()`.
+- Ex 16-1: I replaced the timezone-free timestamp with `DateTime` and `DateTimeZone('America/Chicago')` for Apollo.
+- Ex 16-1: I used `file_get_contents()` instead of `fopen()` and `fgets()` for the small log file.
+- Ex 16-1: I added `LOCK_EX` to file appends to prevent concurrent writes from overlapping.
+- Ex 16-1: I filtered the `scandir()` results with `is_file()` through `array_filter()` and an arrow function.
+- Ex 17-1: I replaced `rand()` with `random_int()` for the random number.
+- Ex 17-1: I replaced timezone-free date calls with `DateTimeImmutable` and `DateTimeZone('America/Chicago')`.
+- Ex 17-1: I changed the `strpos() !== false` search check to `str_contains()`.
 
 ## Week 6
 
