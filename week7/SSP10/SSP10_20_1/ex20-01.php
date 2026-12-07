@@ -73,7 +73,7 @@ try {
         throw new RuntimeException('The requested file cannot be read.');
     }
 
-    $file_handle = @fopen($file_path, 'rb');
+    $file_handle = fopen($file_path, 'rb');
     if ($file_handle === false) {
         throw new RuntimeException('The requested file cannot be opened.');
     }
