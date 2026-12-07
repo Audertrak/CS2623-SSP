@@ -51,5 +51,6 @@ The current course policy uses local PHP 8 checks until Apollo is updated. Do no
 
 - `config.php` opens the PDO connection.
 - `includes/` holds the database classes, validation helpers, and shared page layout.
+- `assets/` holds the site logo and OFL-licensed Inter and Playfair Display fonts.
 - `schema.sql` creates the required tables and category rows.
 - `COPILOT_NOTES.md` holds the required evaluation log for real assistant suggestions.
