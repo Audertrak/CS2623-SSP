@@ -94,7 +94,7 @@ if ($submitted && $errors === []) {
     echo '</table>';
 }
 ?>
-      <form method="post">
+      <form method="post" novalidate>
         <label>
           Username:
           <input type="text" name="username" value="<?php echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8'); ?>">
