@@ -13,7 +13,7 @@ See [data-model.md](data-model.md) for the entity relationships and delete rules
 3. Create an application database user with `SELECT`, `INSERT`, `UPDATE`, and `DELETE` access to that database.
 4. Set these environment variables before PHP starts:
    - `CS2623_DB_HOST`, which defaults to `localhost`
-   - `CS2623_DB_PORT`, which defaults to `3306`
+   - `CS2623_DB_PORT`, which is optional and uses the MySQL default when unset
    - `CS2623_DB_NAME`, which defaults to `cs2623_final`
    - `CS2623_DB_USER`
    - `CS2623_DB_PASSWORD`
