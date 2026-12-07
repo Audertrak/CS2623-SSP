@@ -1,4 +1,8 @@
 <?php
+/*
+ * ex19-01.php - CS2623 SSP10
+ * Validates five form fields before printing their values.
+ */
 declare(strict_types=1);
 
 $request_method = $_SERVER['REQUEST_METHOD'] ?? 'GET';

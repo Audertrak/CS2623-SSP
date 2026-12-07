@@ -1,6 +1,11 @@
 <?php
+/*
+ * ex20-01.php - CS2623 SSP10
+ * Prints active database rows, file contents, and page time.
+ */
 declare(strict_types=1);
 
+// wrap connection failures without exposing their details.
 class DatabaseException extends RuntimeException
 {
     public function __construct(
@@ -28,6 +33,7 @@ $record_count = 0;
 $rows = [];
 $database_error = '';
 
+// keep database details on the server log.
 try {
     try {
         $pdo = new PDO($db_dsn, $db_user, $db_password);
@@ -41,6 +47,7 @@ try {
     $statement = $pdo->prepare('SELECT id, name FROM users WHERE active = :active');
     $statement->execute(['active' => 1]);
     $rows = $statement->fetchAll();
+    // skip optional queries when the connection is unavailable.
     $result = $pdo?->query('SELECT COUNT(*) FROM users WHERE active = 1');
     $record_count = $result?->fetchColumn() ?? 0;
 } catch (PDOException | RuntimeException $exception) {
@@ -61,6 +68,7 @@ $file_data = '';
 $file_error = '';
 
 try {
+    // avoid opening a path PHP cannot read.
     if (!is_readable($file_path)) {
         throw new RuntimeException('The requested file cannot be read.');
     }
@@ -83,6 +91,7 @@ try {
     }
 }
 
+// match the assignment's local timezone.
 $now = new DateTime('now', new DateTimeZone('America/Chicago'));
 $formatted_time = $now->format('Y-m-d H:i:s T');
 ?>
