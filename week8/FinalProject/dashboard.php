@@ -39,6 +39,9 @@ if ($keyword !== '' && preg_match('/^[^\p{Cc}]+$/u', $keyword) !== 1) {
     $errors[] = 'Search text must contain printable characters only.';
     $keyword = '';
 }
+$has_wildcards = str_contains($keyword, '%')
+    || str_contains($keyword, '_')
+    || str_contains($keyword, '\\');
 
 $tasks = [];
 try {
@@ -82,6 +85,9 @@ require __DIR__ . '/includes/header.php';
         <button type="submit">Apply</button>
       </p>
     </form>
+<?php if ($has_wildcards) { ?>
+    <p class="notice">Wildcard characters in this search match as plain text.</p>
+<?php } ?>
     <p>Tasks in this view: <?php echo htmlspecialchars((string) count($tasks), ENT_QUOTES, 'UTF-8'); ?></p>
     <table>
       <caption>Your tasks</caption>
