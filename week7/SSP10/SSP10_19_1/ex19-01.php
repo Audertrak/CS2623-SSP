@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+$request_method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$submitted = $request_method === 'POST';
+
 $username_input = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_SPECIAL_CHARS);
 $email_input = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
 $phone_input = filter_input(INPUT_POST, 'phone', FILTER_SANITIZE_SPECIAL_CHARS);
@@ -12,6 +15,29 @@ $email = is_string($email_input) ? $email_input : '';
 $phone = is_string($phone_input) ? $phone_input : '';
 $zip = is_string($zip_input) ? $zip_input : '';
 $url = is_string($url_input) ? $url_input : '';
+$errors = [];
+
+if ($submitted) {
+    if (strlen($username) > 20 || preg_match('/^[A-Za-z0-9]{3,20}$/D', $username) !== 1) {
+        $errors['username'] = 'Username must contain 3 to 20 letters or digits.';
+    }
+
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors['email'] = 'Enter a valid email address.';
+    }
+
+    if (strlen($phone) > 20 || preg_match('/^(?:\d{3}-\d{3}-\d{4}|\(\d{3}\)\s?\d{3}-\d{4}|\d{10})$/D', $phone) !== 1) {
+        $errors['phone'] = 'Enter a valid US phone number.';
+    }
+
+    if (strlen($zip) > 10 || preg_match('/^\d{5}(?:-\d{4})?$/D', $zip) !== 1) {
+        $errors['zip'] = 'Enter a 5-digit or ZIP+4 code.';
+    }
+
+    if (filter_var($url, FILTER_VALIDATE_URL) === false) {
+        $errors['url'] = 'Enter a valid URL.';
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,6 +57,13 @@ $url = is_string($url_input) ? $url_input : '';
 
     <main>
       <h2>Regular Expressions and Validation</h2>
+<?php
+if ($errors !== []) {
+    foreach ($errors as $error) {
+        echo '<p class="error">' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</p>';
+    }
+}
+?>
       <form method="post">
         <label>
           Username:
