@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/TaskRepository.php';
 require_once __DIR__ . '/includes/task_helpers.php';
 
-$request_method = filter_input(INPUT_SERVER, 'REQUEST_METHOD');
+$request_method = $_SERVER['REQUEST_METHOD'] ?? '';
 $task_id = $request_method === 'POST'
     ? filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT)
     : filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
