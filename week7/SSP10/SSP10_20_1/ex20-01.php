@@ -55,6 +55,37 @@ try {
 } finally {
     $statement = null;
 }
+
+$file_path = __DIR__ . '/data.txt';
+$file_handle = false;
+$file_data = '';
+$file_error = '';
+
+try {
+    if (!is_readable($file_path)) {
+        throw new RuntimeException('The requested file cannot be read.');
+    }
+
+    $file_handle = @fopen($file_path, 'rb');
+    if ($file_handle === false) {
+        throw new RuntimeException('The requested file cannot be opened.');
+    }
+
+    $file_data = fread($file_handle, 4096);
+    if ($file_data === false) {
+        throw new RuntimeException('The requested file cannot be read.');
+    }
+} catch (RuntimeException $exception) {
+    error_log('File read failed: ' . $exception->getMessage());
+    $file_error = 'The requested resource is temporarily unavailable.';
+} finally {
+    if (is_resource($file_handle) && !fclose($file_handle)) {
+        error_log('File handle cleanup failed.');
+    }
+}
+
+$now = new DateTime('now', new DateTimeZone('America/Chicago'));
+$formatted_time = $now->format('Y-m-d H:i:s T');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -84,6 +115,14 @@ if ($database_error !== '') {
         echo htmlspecialchars((string) $row['name'], ENT_QUOTES, 'UTF-8') . '</p>';
     }
 }
+
+if ($file_error !== '') {
+    echo '<p>' . htmlspecialchars($file_error, ENT_QUOTES, 'UTF-8') . '</p>';
+} else {
+    echo '<pre>' . htmlspecialchars($file_data, ENT_QUOTES, 'UTF-8') . '</pre>';
+}
+
+echo '<p>Page time: ' . htmlspecialchars($formatted_time, ENT_QUOTES, 'UTF-8') . '</p>';
 ?>
     </main>
 

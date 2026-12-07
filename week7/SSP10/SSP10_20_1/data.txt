@@ -1,0 +1,1 @@
+This file is read by the SSP10 error handling example.
