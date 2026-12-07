@@ -12,9 +12,15 @@ class DatabaseException extends RuntimeException
     }
 }
 
-$db_dsn = getenv('SSP10_DB_DSN');
-$db_user = getenv('SSP10_DB_USER');
-$db_password = getenv('SSP10_DB_PASSWORD');
+$db_host = getenv('CS2623_DB_HOST');
+$db_port = getenv('CS2623_DB_PORT');
+$db_user = getenv('CS2623_DB_USER');
+$db_password = getenv('CS2623_DB_PASSWORD');
+$db_host = is_string($db_host) && $db_host !== '' ? $db_host : 'localhost';
+$db_port = is_string($db_port) && $db_port !== '' ? $db_port : '3306';
+$db_user = is_string($db_user) ? $db_user : '';
+$db_password = is_string($db_password) ? $db_password : '';
+$db_dsn = 'mysql:host=' . $db_host . ';port=' . $db_port . ';dbname=testdb;charset=utf8mb4';
 $pdo = null;
 $statement = null;
 $result = null;
@@ -24,17 +30,10 @@ $database_error = '';
 
 try {
     try {
-        if (!is_string($db_dsn) || $db_dsn === '') {
-            throw new PDOException('Database configuration is missing.');
-        }
-
-        $pdo = new PDO(
-            $db_dsn,
-            is_string($db_user) ? $db_user : '',
-            is_string($db_password) ? $db_password : ''
-        );
+        $pdo = new PDO($db_dsn, $db_user, $db_password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
     } catch (PDOException $exception) {
         throw new DatabaseException('Database unavailable.', 503, $exception);
     }
@@ -42,7 +41,7 @@ try {
     $statement = $pdo->prepare('SELECT id, name FROM users WHERE active = :active');
     $statement->execute(['active' => 1]);
     $rows = $statement->fetchAll();
-    $result = $pdo?->query('SELECT COUNT(*) FROM users');
+    $result = $pdo?->query('SELECT COUNT(*) FROM users WHERE active = 1');
     $record_count = $result?->fetchColumn() ?? 0;
 } catch (PDOException | RuntimeException $exception) {
     error_log('Database operation failed: ' . $exception->getMessage());
