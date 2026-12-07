@@ -1,85 +1,180 @@
-/*
-  ============================================================
-  CS2623 Final Project - style.css
-  Author: Cunkle, Timothy
-  ============================================================
-  COLORS
-  Background: #F5F5F5 (light gray)
-  Heading:    #1B2A6B (navy)
-  Link:       #006B7D (teal)
-  Error:      #B00020 (dark red)
-  Overdue:    #FDE8E8 (pale red)
-  High:       #B00020 (dark red)
-  Medium:     #8A6100 (dark amber)
-  Low:        #2E6B2E (dark green)
-  Text:       #222222 (near-black)
-  ============================================================
-  TYPOGRAPHY
-  Body:    1em Calibri, Tahoma, Verdana, Arial
-  Headers: 1.6em Calibri, Tahoma, Verdana, Arial
-  ============================================================
-*/
+:root {
+  --cream: #fff9f1;
+  --sand: #f7efe3;
+  --stone: #e8e0d4;
+  --border: #aba498;
+  --text: #4d473d;
+  --muted: #777166;
+  --blue: #405f84;
+  --blue-hover: #304966;
+  --rose: #8f3f51;
+  --error: #b00020;
+  --overdue: #fde8e8;
+}
 
 body {
-  background-color: #f5f5f5;
-  color: #222222;
-  font-family: Calibri, Tahoma, Verdana, Arial;
-  font-size: 1em;
+  box-sizing: border-box;
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
   margin: 2em auto;
-  max-width: 52em;
+  max-width: 62rem;
   padding: 0 1em;
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+header {
+  background-color: var(--sand);
+  border: 1px solid var(--stone);
+  border-radius: 9px;
+  padding: 1.25rem 1.5rem;
+}
+
 h1 {
-  color: #1b2a6b;
-  font-size: 1.6em;
+  color: var(--blue);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
 }
 
 h2 {
-  color: #1b2a6b;
-  font-size: 1.3em;
+  color: #74564e;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--blue);
+}
+
+a:visited {
+  color: #604a70;
+}
+
+a:hover {
+  color: var(--rose);
 }
 
 nav {
-  margin-bottom: 1em;
+  align-items: center;
+  background-color: var(--stone);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
+  padding: 0.4rem 0.65rem;
 }
 
 nav a {
-  color: #006b7d;
-  margin-right: 1em;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-nav a:visited {
-  color: #006b7d;
+nav a:focus-visible {
+  text-decoration: underline;
 }
 
 nav span {
-  margin-right: 1em;
+  color: var(--muted);
+  margin-left: auto;
+}
+
+main {
+  background-color: #fff;
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  margin-top: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+
+main h2:first-child {
+  margin-top: 0;
 }
 
 .error {
-  color: #b00020;
+  background-color: #fff0f1;
+  border-left: 4px solid var(--error);
+  color: #8a0019;
+  padding: 0.6rem 0.8rem;
 }
 
 form p {
-  margin: 0.6em 0;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.65rem;
+  margin: 0.75rem 0;
 }
 
 label {
   display: inline-block;
-  margin-right: 0.4em;
-  min-width: 6em;
+  font-weight: 600;
+  min-width: 6.5em;
+}
+
+input,
+select,
+textarea,
+button {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  font: inherit;
 }
 
 input,
 select,
 textarea {
-  margin-right: 0.6em;
+  background-color: #fff;
+  padding: 0.4rem 0.6rem;
+}
+
+input[type="text"] {
+  width: min(100%, 28rem);
+}
+
+textarea {
+  max-width: 100%;
+  width: min(100%, 38rem);
+}
+
+button {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+}
+
+button:hover {
+  background-color: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
 }
 
 table {
   border-collapse: collapse;
-  margin-top: 1em;
+  margin: 1.25rem 0;
   width: 100%;
 }
 
@@ -88,23 +183,27 @@ caption {
   text-align: left;
 }
 
-th {
-  border: 1px solid #222222;
-  padding: 0.4em;
+th,
+td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.65rem;
   text-align: left;
 }
 
-td {
-  border: 1px solid #222222;
-  padding: 0.4em;
+th {
+  background-color: var(--sand);
+}
+
+tbody tr:nth-child(even) {
+  background-color: #faf7f1;
 }
 
 tr.overdue td {
-  background-color: #fde8e8;
+  background-color: var(--overdue);
 }
 
 td.priority-high {
-  color: #b00020;
+  color: var(--error);
   font-weight: bold;
 }
 
@@ -117,8 +216,30 @@ td.priority-low {
 }
 
 footer {
-  border-top: 1px solid #222222;
-  font-size: 0.9em;
-  margin-top: 2em;
-  padding-top: 0.5em;
+  background-color: #d4cdc1;
+  border-radius: 7px;
+  color: var(--text);
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+}
+
+@media (max-width: 44rem) {
+  body {
+    margin: 1rem auto;
+  }
+
+  header,
+  main {
+    padding: 1rem;
+  }
+
+  nav span {
+    margin-left: 0;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
