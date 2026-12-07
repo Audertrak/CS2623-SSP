@@ -9,7 +9,7 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/UserRepository.php';
 
-$request_method = filter_input(INPUT_SERVER, 'REQUEST_METHOD');
+$request_method = $_SERVER['REQUEST_METHOD'] ?? '';
 $is_post = is_string($request_method) && $request_method === 'POST';
 $errors = [];
 $username = '';
@@ -49,11 +49,7 @@ if ($is_post) {
             }
         } catch (PDOException | RuntimeException $exception) {
             error_log('Registration failed: ' . $exception->getMessage());
-            if ($exception instanceof PDOException && $exception->getCode() === '23000') {
-                $errors[] = 'That username or email is already registered.';
-            } else {
-                $errors[] = 'Registration failed. Please try again.';
-            }
+            $errors[] = 'Registration failed. Please try again.';
         }
     }
 }
