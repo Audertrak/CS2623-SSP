@@ -194,15 +194,23 @@ User enhancement: I added this security note after reviewing page 6. This correc
 
 ### ✅ Accepted
 
-- Some text
+- **SSP10 hub:** The GitHub index, like the reference, stays PHP-free and links to both exercise pages; kept the shared hub behavior.
+- **Ex 19-01:** Both versions use `filter_var()` for email and URL and defer the success table until all five validations pass; the GitHub implementation keeps that behavior.
+- **Ex 19-01:** Both pages use `filter_input()` instead of direct `$_POST` access, run server-side length guards before the username, phone, and ZIP patterns, and show field-specific errors.
+- **Ex 20-01:** Both versions define `DatabaseException` as an extension of `RuntimeException`, enable PDO exception mode, and use a prepared query to retrieve active users.
+- **Ex 20-01:** Both versions release resources in `finally` blocks, log database or file failures, and keep raw exception details off the page.
+- **Ex 20-01:** Both versions use nullsafe calls for optional PDO operations and explicitly format page time in `America/Chicago`.
 
 ### ❌ Rejected
 
-- Some text
+- **Ex 19-01:** Rejected `FILTER_SANITIZE_SPECIAL_CHARS` for username, phone, and ZIP because the reference's test showed double-encoded sticky values. Switched to `FILTER_UNSAFE_RAW` and kept `htmlspecialchars()` at output.
+- **Ex 19-01:** Rejected the narrower GitHub phone regex because it excluded dot and space separators accepted by the reference. Replaced it with the separator-flexible pattern and tested those formats.
+- **Ex 20-01:** Rejected the GitHub copy's `SSP10_DB_DSN` contract because it did not match the verified `CS2623_DB_*` runtime settings; replaced it without storing credentials in the repository.
 
 ### ✏️ Improved
 
-- Some text
+- **Ex 19-01:** Improved sticky-value display by using raw filtered input followed by one `htmlspecialchars()` output escape, and expanded phone matching to the reference's hyphen, period, and space formats; Apache tests passed.
+- **Ex 20-01:** Improved database handling by using the verified `CS2623_DB_*` settings, disabling emulated prepares, and counting only active users; Apache confirmed the displayed count matches the three active rows.
 
 ## Week 8
 
