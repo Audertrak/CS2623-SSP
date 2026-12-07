@@ -4,10 +4,11 @@ declare(strict_types=1);
 $request_method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $submitted = $request_method === 'POST';
 
-$username_input = filter_input(INPUT_POST, 'username', FILTER_SANITIZE_SPECIAL_CHARS);
+// raw inputs avoid double encoding before the output escape.
+$username_input = filter_input(INPUT_POST, 'username', FILTER_UNSAFE_RAW);
 $email_input = filter_input(INPUT_POST, 'email', FILTER_SANITIZE_EMAIL);
-$phone_input = filter_input(INPUT_POST, 'phone', FILTER_SANITIZE_SPECIAL_CHARS);
-$zip_input = filter_input(INPUT_POST, 'zip', FILTER_SANITIZE_SPECIAL_CHARS);
+$phone_input = filter_input(INPUT_POST, 'phone', FILTER_UNSAFE_RAW);
+$zip_input = filter_input(INPUT_POST, 'zip', FILTER_UNSAFE_RAW);
 $url_input = filter_input(INPUT_POST, 'url', FILTER_SANITIZE_URL);
 
 $username = is_string($username_input) ? $username_input : '';
@@ -26,7 +27,7 @@ if ($submitted) {
         $errors['email'] = 'Enter a valid email address.';
     }
 
-    if (strlen($phone) > 20 || preg_match('/^(?:\d{3}-\d{3}-\d{4}|\(\d{3}\)\s?\d{3}-\d{4}|\d{10})$/D', $phone) !== 1) {
+    if (strlen($phone) > 20 || preg_match('/^(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}$/D', $phone) !== 1) {
         $errors['phone'] = 'Enter a valid US phone number.';
     }
 
