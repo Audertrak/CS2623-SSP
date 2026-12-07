@@ -63,6 +63,35 @@ if ($errors !== []) {
         echo '<p class="error">' . htmlspecialchars($error, ENT_QUOTES, 'UTF-8') . '</p>';
     }
 }
+
+if ($submitted && $errors === []) {
+    echo '<table>';
+    echo '<caption>Validated form values</caption>';
+    echo '<thead>';
+    echo '<tr>';
+    echo '<th scope="col">Field</th>';
+    echo '<th scope="col">Value</th>';
+    echo '</tr>';
+    echo '</thead>';
+    echo '<tbody>';
+    echo '<tr><th scope="row">Username</th><td>';
+    echo htmlspecialchars($username, ENT_QUOTES, 'UTF-8');
+    echo '</td></tr>';
+    echo '<tr><th scope="row">Email</th><td>';
+    echo htmlspecialchars($email, ENT_QUOTES, 'UTF-8');
+    echo '</td></tr>';
+    echo '<tr><th scope="row">Phone</th><td>';
+    echo htmlspecialchars($phone, ENT_QUOTES, 'UTF-8');
+    echo '</td></tr>';
+    echo '<tr><th scope="row">ZIP</th><td>';
+    echo htmlspecialchars($zip, ENT_QUOTES, 'UTF-8');
+    echo '</td></tr>';
+    echo '<tr><th scope="row">URL</th><td>';
+    echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8');
+    echo '</td></tr>';
+    echo '</tbody>';
+    echo '</table>';
+}
 ?>
       <form method="post">
         <label>
