@@ -26,7 +26,7 @@ $vowelsReplaced = str_replace(
 );
 $firstTen = substr($inputText, 0, 10);
 $formatted = number_format($inputNum, 2);
-$currency = '$' . $formatted;
+$currency = $inputNum < 0 ? '-$' . number_format(abs($inputNum), 2) : '$' . $formatted;
 $paddedAmount = sprintf('%10.2f', $inputNum);
 $randomNumber = random_int(1, 100);
 $rounded = round($inputNum);
