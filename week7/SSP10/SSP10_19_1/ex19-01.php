@@ -24,11 +24,11 @@ $errors = [];
 
 if ($submitted) {
     if (strlen($username) > 20 || preg_match('/^[A-Za-z0-9]{3,20}$/D', $username) !== 1) {
-        $errors['username'] = 'Username must contain 3 to 20 letters or digits.';
+        $errors['username'] = 'Username: 3-20 letters and digits only.';
     }
 
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-        $errors['email'] = 'Enter a valid email address.';
+        $errors['email'] = 'A valid email address is required.';
     }
 
     if (strlen($phone) > 20 || preg_match('/^(?:\(\d{3}\)|\d{3})[-.\s]?\d{3}[-.\s]?\d{4}$/D', $phone) !== 1) {
@@ -40,7 +40,7 @@ if ($submitted) {
     }
 
     if (filter_var($url, FILTER_VALIDATE_URL) === false) {
-        $errors['url'] = 'Enter a valid URL.';
+        $errors['url'] = 'Enter a valid URL (include https://).';
     }
 }
 ?>
