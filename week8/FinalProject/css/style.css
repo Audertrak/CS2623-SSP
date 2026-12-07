@@ -60,12 +60,18 @@ body {
   box-sizing: border-box;
   background-color: var(--cream);
   color: var(--text);
+  display: flex;
+  flex-direction: column;
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  margin: 2em auto;
-  max-width: 62rem;
-  padding: 0 1em;
+  margin: 0 auto;
+  max-width: 110rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-width: 18rem;
+  padding: 1rem 0;
+  width: 96%;
 }
 
 *,
@@ -146,7 +152,9 @@ nav {
 .nav-list li {
   align-items: center;
   display: flex;
+  flex: 1 1 0;
   justify-content: center;
+  min-width: max-content;
 }
 
 .nav-list li + li {
@@ -162,7 +170,9 @@ nav span {
 .nav-list a {
   font-size: 0.9rem;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
+  width: 100%;
 }
 
 .nav-list a:hover,
@@ -175,14 +185,18 @@ nav span {
 }
 
 .nav-user {
+  flex: 0 1 auto;
   margin-left: auto;
+  min-width: 0;
 }
 
 main {
   background-color: #fff;
   border: 1px solid var(--stone);
   border-radius: 8px;
+  flex: 1;
   margin-top: 1rem;
+  min-width: 0;
   padding: 1.25rem 1.5rem;
 }
 
@@ -318,9 +332,9 @@ footer {
   padding: 0.75rem 1rem;
 }
 
-@media (max-width: 44rem) {
+@media (max-width: 60rem) {
   body {
-    margin: 1rem auto;
+    margin: 0 auto;
   }
 
   header,
