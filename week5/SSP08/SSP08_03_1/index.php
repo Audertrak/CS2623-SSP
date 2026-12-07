@@ -62,14 +62,18 @@ $repeatWord = filter_input(INPUT_POST, 'repeat_word', FILTER_UNSAFE_RAW);
 $repeatCount = filter_input(INPUT_POST, 'repeat_count', FILTER_VALIDATE_INT);
 $start = $start === false || $start === null ? 1 : $start;
 $end = $end === false || $end === null ? 20 : $end;
+// compare the values before the clamp, so an out-of-range pair still shows the error
+$rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
 // keep the loop range inside the form limits, so a large value cannot run long
 $start = max(1, min(100, $start));
 $end = max(1, min(100, $end));
-$score = $score === false || $score === null ? -1 : $score;
+// a score counts only when the form sends a number. -1 means no score.
+$scoreSent = $score !== false && $score !== null;
+$scoreError = $_SERVER['REQUEST_METHOD'] === 'POST' && $scoreSent && ($score < 0 || $score > 100);
+$score = $scoreSent ? $score : -1;
 $repeatWord = is_string($repeatWord) ? trim($repeatWord) : '';
 $repeatCount = $repeatCount === false || $repeatCount === null ? 0 : $repeatCount;
 $repeatCount = max(0, min(20, $repeatCount));
-$rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -100,7 +104,7 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
         </label>
         <label>
           Score:
-          <input type="number" name="score" min="0" max="100" value="<?= $score >= 0 ? htmlspecialchars((string) ($score), ENT_QUOTES, 'UTF-8') : '' ?>">
+          <input type="number" name="score" min="0" max="100" value="<?= $scoreSent ? htmlspecialchars((string) ($score), ENT_QUOTES, 'UTF-8') : '' ?>">
         </label>
         <label>
           Repeat word:
@@ -132,7 +136,9 @@ $rangeError = $_SERVER['REQUEST_METHOD'] === 'POST' && $start > $end;
         </ul>
 
         <h2>Grade Lookup (switch)</h2>
-        <?php if ($score >= 0): ?>
+        <?php if ($scoreError): ?>
+          <p>Score must be from 0 to 100.</p>
+        <?php elseif ($score >= 0): ?>
           <p>Score <?= htmlspecialchars((string) ($score), ENT_QUOTES, 'UTF-8') ?>: <?= htmlspecialchars(fn_gradeLabel($score), ENT_QUOTES, 'UTF-8') ?></p>
         <?php endif; ?>
 
